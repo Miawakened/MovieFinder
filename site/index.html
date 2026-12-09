@@ -10,56 +10,73 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="public/style.css">
     <script defer src="https://kit.fontawesome.com/e918d10e90.js" crossorigin="anonymous"></script>
+    <script defer src="public/bookmarks.js"></script>
     <script defer src="public/helpers.js"></script>
     <script defer src="public/script.js"></script>
   </head>
   <body>
-    <div class="app">
-      <div class="stars" aria-hidden="true">
-        <span class="star star-1">✦</span>
-        <span class="star star-2">✧</span>
-        <span class="star star-3">✦</span>
-        <span class="star star-4">☾</span>
+    <main>
+      <div class="app">
+        <div class="stars" aria-hidden="true">
+          <span class="star star-1">✦</span>
+          <span class="star star-2">✧</span>
+          <span class="star star-3">✦</span>
+          <span class="star star-4">☾</span>
+        </div>
+
+        <header class="app-header">
+          <h1 id="appTitle">Hii, it's film finder <span class="title-star">✦</span></h1>
+          <p class="app-tagline">discover something magical tonight</p>
+        </header>
+
+        <section class="controls-card">
+          <form id="genreForm">
+            <label for="genres">choose a genre</label>
+            <div class="select-wrap">
+              <select name="genres" id="genres"></select>
+              <i class="fa-solid fa-chevron-down select-icon" aria-hidden="true"></i>
+            </div>
+          </form>
+          <button id="playBtn" type="button">Let's Play!</button>
+        </section>
+
+        <section id="movieInfo" class="movie-card">
+          <div id="moviePoster" class="movie-poster-wrap"></div>
+          <div id="movieText" class="movie-details"></div>
+        </section>
+
+        <div id="likeOrDislikeBtns" class="action-btns" hidden>
+          <button id="likeBtn" type="button" aria-label="Like this movie">
+            <i class="fa-solid fa-heart"></i>
+            <span>love it</span>
+          </button>
+          <button id="dislikeBtn" type="button" aria-label="Dislike this movie">
+            <i class="fa-solid fa-xmark"></i>
+            <span>not for me</span>
+          </button>
+          <button id="saveMovieBtn" type="button" aria-pressed="false">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+            <span>Save for later</span>
+          </button>
+        </div>
       </div>
+    </main>
 
-      <header class="app-header">
-        <h1 id="appTitle">Hii, it's film finder <span class="title-star">✦</span></h1>
-        <p class="app-tagline">discover something magical tonight</p>
-      </header>
-
-      <section class="controls-card">
-        <form id="genreForm">
-          <label for="genres">choose a genre</label>
-          <div class="select-wrap">
-            <select name="genres" id="genres"></select>
-            <i class="fa-solid fa-chevron-down select-icon" aria-hidden="true"></i>
-          </div>
-        </form>
-        <button id="playBtn" type="button">Let's Play!</button>
-      </section>
-
-      <section id="movieInfo" class="movie-card">
-        <div id="moviePoster" class="movie-poster-wrap"></div>
-        <div id="movieText" class="movie-details"></div>
-      </section>
-
-      <div id="likeOrDislikeBtns" class="action-btns" hidden>
-        <button id="likeBtn" type="button" aria-label="Like this movie">
-          <i class="fa-solid fa-heart"></i>
-          <span>love it</span>
-        </button>
-        <button id="dislikeBtn" type="button" aria-label="Dislike this movie">
-          <i class="fa-solid fa-xmark"></i>
-          <span>not for me</span>
-        </button>
-      </div>
+    <div class="picker-bottom">
+      <nav class="saved-nav" aria-label="Saved movies">
+        <a class="page-link" href="saved.html">Saved movies</a>
+      </nav>
+      <footer class="credits" aria-label="Credits">
+        <a href="https://www.themoviedb.org/">
+          <img src="public/tmdb-logo.svg" alt="TMDB" width="52">
+        </a>
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <details class="privacy-notice">
+          <summary>Privacy notice</summary>
+          <p>Saved movies are stored in this browser. MovieFinder has no accounts and does not upload your saved list. To clear it, remove the movies or clear this site’s browser data.</p>
+          <p>Netlify hosts the site and handles movie requests. The site also loads posters from TMDB, fonts from Google Fonts, and icons from Font Awesome. These services may receive technical information such as your IP address.</p>
+        </details>
+      </footer>
     </div>
-
-    <footer class="credits" aria-label="Credits">
-      <a href="https://www.themoviedb.org/">
-        <img src="public/tmdb-logo.svg" alt="TMDB" width="52">
-      </a>
-      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-    </footer>
   </body>
 </html>

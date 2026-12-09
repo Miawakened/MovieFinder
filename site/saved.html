@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved movies | Film Finder</title>
+    <link rel="icon" type="image/png" href="public/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public/style.css">
+    <script defer src="public/bookmarks.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <a class="page-link" href="./">← Back to Film Finder</a>
+        <h1 id="appTitle">Saved movies <span class="title-star" aria-hidden="true">✦</span></h1>
+      </header>
+      <p class="saved-empty" id="savedMoviesEmpty" hidden>No saved movies yet.</p>
+      <ul class="saved-list" id="savedMoviesList"></ul>
+    </main>
+    <footer class="credits" aria-label="Credits">
+      <a href="https://www.themoviedb.org/">
+        <img src="public/tmdb-logo.svg" alt="TMDB" width="52">
+      </a>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <details class="privacy-notice">
+        <summary>Privacy notice</summary>
+        <p>Saved movies are stored in this browser. MovieFinder has no accounts and does not upload your saved list. To clear it, remove the movies or clear this site’s browser data.</p>
+        <p>Netlify hosts the site and handles movie requests. The site also loads posters from TMDB, fonts from Google Fonts, and icons from Font Awesome. These services may receive technical information such as your IP address.</p>
+      </details>
+    </footer>
+  </body>
+</html>

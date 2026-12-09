@@ -154,4 +154,6 @@ const displayMovie = (movieInfo) => {
   showBtns();
   likeBtn.onclick = likeMovie;
   dislikeBtn.onclick = dislikeMovie;
+  setBookmarkMovie(movieInfo);
+
 };

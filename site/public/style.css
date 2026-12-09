@@ -53,7 +53,7 @@ body {
   justify-content: center;
   gap: 6px 10px;
   margin-top: auto;
-  padding: 12px 20px 16px;
+  padding: 6px 16px 8px;
   color: #a1a1ad;
   font-size: 0.75rem;
   line-height: 1.5;
@@ -67,6 +67,24 @@ body {
 
 .credits p {
   margin: 0;
+}
+
+.privacy-notice summary {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 2px 6px;
+  color: var(--lavender);
+  cursor: pointer;
+}
+
+.privacy-notice[open] {
+  flex-basis: 100%;
+  margin-top: 6px;
+}
+
+.privacy-notice p {
+  max-width: 480px;
+  margin: 6px auto 0;
 }
 
 /* Decorative stars */
@@ -337,12 +355,14 @@ body {
 /* Action buttons */
 .action-btns {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
 }
 
 #likeBtn,
-#dislikeBtn {
+#dislikeBtn,
+#saveMovieBtn {
   flex: 1;
   display: flex;
   align-items: center;
@@ -369,15 +389,122 @@ body {
   box-shadow: 0 0 18px var(--pink-glow);
 }
 
-#dislikeBtn {
+#dislikeBtn,
+#saveMovieBtn,
+.saved-remove {
   color: var(--text-secondary);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--surface-border);
 }
 
-#dislikeBtn:hover {
+#dislikeBtn:hover,
+#saveMovieBtn:hover,
+.saved-remove:hover {
   border-color: rgba(248, 187, 208, 0.3);
   color: var(--text-primary);
+}
+
+#saveMovieBtn {
+  flex: 1 1 100%;
+  color: var(--lavender);
+}
+
+#saveMovieBtn[aria-pressed="true"] {
+  background: var(--lavender-soft);
+  color: var(--text-primary);
+}
+
+.page-link {
+  display: inline-block;
+  margin-block: 8px 12px;
+  color: var(--lavender);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.page-link:hover {
+  color: var(--text-primary);
+}
+
+.picker-bottom {
+  margin-top: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.picker-bottom .credits {
+  border-top: 1px solid var(--surface-border);
+}
+
+.saved-nav {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 12px;
+}
+
+.saved-nav .page-link {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 20px;
+}
+
+.saved-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+}
+
+.saved-poster {
+  flex-shrink: 0;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.saved-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.saved-details h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.saved-details p {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.saved-remove {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.saved-empty {
+  color: var(--text-secondary);
 }
 
 /* Empty state hint before first movie */

@@ -19,7 +19,7 @@ async function fetchTmdb(action, id) {
   return response.json();
 }
 
-async function showRandomMovie() {
+async function showRandomMovie(excludedMovieId) {
   if (playBtn.disabled) return;
 
   playBtn.disabled = true;
@@ -33,7 +33,8 @@ async function showRandomMovie() {
       return;
     }
 
-    const movie = getRandomMovie(results);
+    const alternatives = results.filter((movie) => movie.id !== excludedMovieId);
+    const movie = getRandomMovie(alternatives.length ? alternatives : results);
     const details = await fetchTmdb('details', movie.id);
 
     clearCurrentMovie();
@@ -58,5 +59,5 @@ async function loadGenres() {
   }
 }
 
-playBtn.onclick = showRandomMovie;
+playBtn.onclick = () => showRandomMovie();
 loadGenres();
