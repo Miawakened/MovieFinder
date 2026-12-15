@@ -116,7 +116,7 @@ const createMovieTitle = (title) => {
 const createMovieOverview = (overview) => {
   const overviewParagraph = document.createElement('p');
   overviewParagraph.setAttribute('id', 'movieOverview');
-  overviewParagraph.innerHTML = overview;
+  overviewParagraph.textContent = overview;
 
   return overviewParagraph;
 };
